@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     default: `${site.name} · Custom laser engraving`,
     template: `%s · ${site.name}`,
   },
-  description: "Custom laser engraving on wood, metal and glass. Upload your design, preview it and order online.",
+  description: `${site.name}: custom laser engraving on wood and metal. Upload your design, preview it and order online.`,
 };
 
 export const viewport: Viewport = {

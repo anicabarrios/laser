@@ -1,9 +1,7 @@
 // The product catalog is the single source of truth for what can be ordered AND
 // what it costs. The server recomputes every price from this file at checkout,
 // so a tampered cart can never change what the customer pays.
-//
-// PLACEHOLDER VALUES: prices (in cents) and dimensions (mm) are examples.
-// Replace them with your real numbers.
+
 
 import type { MaterialId, ProductId } from "./ids";
 
@@ -49,13 +47,6 @@ export const MATERIALS: readonly Material[] = [
     surchargeCents: 400,
     engraveColor: "#3a4047",
   },
-  {
-    id: "glass",
-    name: "Glass",
-    blurb: "Frosted white engraving on glasses and glass surfaces.",
-    surchargeCents: 300,
-    engraveColor: "#3f5559",
-  },
 ];
 
 const single = (w: number, h: number, priceCents: number): Pick<Product, "sizes" | "defaultSize"> => ({
@@ -89,12 +80,9 @@ export const PRODUCTS: readonly Product[] = [
     ],
     defaultSize: "medium",
   },
-  { id: "keychain", name: "Keychain", materials: ["wood", "metal"], aspect: 2, ...single(50, 25, 1200) },
+  { id: "ornament", name: "Christmas ornament", materials: ["wood"], aspect: 1, ...single(80, 80, 1800) },
+  { id: "keychain", name: "Keychain", materials: ["metal"], aspect: 2, ...single(50, 25, 1200) },
   { id: "tag", name: "Tag", materials: ["metal"], aspect: 1.6, ...single(50, 30, 1400) },
-  { id: "flask", name: "Flask", materials: ["metal"], aspect: 0.6, ...single(90, 150, 3800) },
-  { id: "tumbler", name: "Tumbler", materials: ["glass"], aspect: 1.2, ...single(100, 85, 2800) },
-  { id: "pint", name: "Pint glass", materials: ["glass"], aspect: 1.2, ...single(90, 75, 2200) },
-  { id: "ornament", name: "Ornament", materials: ["glass"], aspect: 1, ...single(80, 80, 1800) },
 ];
 
 export function getMaterial(id: MaterialId): Material {

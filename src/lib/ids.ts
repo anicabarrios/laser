@@ -1,19 +1,9 @@
 // Shared id lists. Used by the UI, the cart and the server-side validation (zod).
 
-export const MATERIAL_IDS = ["wood", "metal", "glass"] as const;
+export const MATERIAL_IDS = ["wood", "metal"] as const;
 export type MaterialId = (typeof MATERIAL_IDS)[number];
 
-export const PRODUCT_IDS = [
-  "board",
-  "coaster",
-  "box",
-  "keychain",
-  "tag",
-  "flask",
-  "tumbler",
-  "pint",
-  "ornament",
-] as const;
+export const PRODUCT_IDS = ["board", "coaster", "box", "ornament", "keychain", "tag"] as const;
 export type ProductId = (typeof PRODUCT_IDS)[number];
 
 export const FONT_IDS = ["clean", "modern", "classic"] as const;

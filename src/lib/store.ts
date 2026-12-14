@@ -4,7 +4,15 @@ import { useMemo } from "react";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { getProduct } from "./catalog";
-import type { AlignId, FontId, MaterialId, MotifId, ProductId } from "./ids";
+import {
+  MATERIAL_IDS,
+  PRODUCT_IDS,
+  type AlignId,
+  type FontId,
+  type MaterialId,
+  type MotifId,
+  type ProductId,
+} from "./ids";
 import type { CartItem, DesignView, Placement } from "./types";
 import type { UploadMime } from "./uploads";
 
@@ -18,6 +26,9 @@ export interface UploadedFile {
   name: string;
   mime: UploadMime;
 }
+
+const isMaterial = (v: unknown): v is MaterialId => (MATERIAL_IDS as readonly unknown[]).includes(v);
+const isProduct = (v: unknown): v is ProductId => (PRODUCT_IDS as readonly unknown[]).includes(v);
 
 /* ------------------------------------------------------------------ */
 /* Draft: the product the customer is configuring right now.          */
@@ -41,6 +52,12 @@ interface DraftData {
   proof: boolean;
   rights: boolean;
 }
+
+/** The part of the draft that is saved in sessionStorage. */
+type DraftPersisted = Pick<
+  DraftData,
+  "material" | "product" | "size" | "source" | "text" | "font" | "align" | "motif" | "placement" | "quantity" | "note" | "proof"
+>;
 
 interface DraftActions {
   setMaterial: (id: MaterialId) => void;
@@ -115,9 +132,10 @@ export const useDraft = create<DraftData & DraftActions>()(
     },
     {
       name: "engrave-draft",
-      version: 1,
+
+      version: 3,
       storage: createJSONStorage(() => sessionStorage),
-      partialize: (s) => ({
+      partialize: (s): DraftPersisted => ({
         material: s.material,
         product: s.product,
         size: s.size,
@@ -131,6 +149,13 @@ export const useDraft = create<DraftData & DraftActions>()(
         note: s.note,
         proof: s.proof,
       }),
+      migrate: (persisted): DraftPersisted => {
+        const p = persisted as DraftPersisted;
+        const material = isMaterial(p.material) ? p.material : null;
+        const product =
+          material && isProduct(p.product) && getProduct(p.product).materials.includes(material) ? p.product : null;
+        return { ...p, material, product, size: product ? p.size : null };
+      },
     },
   ),
 );
@@ -182,8 +207,16 @@ export const useCart = create<CartState>()(
     }),
     {
       name: "engrave-cart",
-      version: 1,
+      version: 3,
       storage: createJSONStorage(() => localStorage),
+      partialize: (s) => ({ items: s.items }),
+      migrate: (persisted) => {
+        const p = persisted as { items?: CartItem[] } | null;
+        const items = (p?.items ?? []).filter(
+          (i) => isMaterial(i.material) && isProduct(i.product) && getProduct(i.product).materials.includes(i.material),
+        );
+        return { items };
+      },
     },
   ),
 );

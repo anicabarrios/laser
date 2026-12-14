@@ -31,7 +31,7 @@ export function MaterialStep() {
       <h1 className="font-display text-[26px] leading-[1.15] font-bold tracking-tight md:text-4xl">What should we engrave on?</h1>
       <p className="mb-1 text-[15px] leading-snug text-muted md:mb-3 md:text-lg">Each material gives the engraving a different look.</p>
 
-      <div className="flex flex-col gap-3 md:grid md:grid-cols-3 md:gap-5">
+      <div className="flex flex-col gap-3 md:grid md:max-w-3xl md:grid-cols-2 md:gap-5">
         {MATERIALS.map((m) => {
           const selected = m.id === material;
           return (

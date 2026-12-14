@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckIcon } from "@/components/icons";
 import { ClearCartOnSuccess } from "@/components/ClearCartOnSuccess";
+import { Logo } from "@/components/Logo";
 import { PrimaryLink } from "@/components/ui";
 import { site } from "@/lib/site";
 
@@ -18,7 +19,7 @@ export default function Page() {
     <>
       <ClearCartOnSuccess />
       <header className="flex h-14 flex-none items-center justify-center border-b border-line bg-surface">
-        <span className="font-display text-xl font-bold tracking-tight">{site.name}</span>
+        <Logo className="text-xl" />
       </header>
 
       <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center gap-3 px-5 pt-10 pb-4 md:pt-16">

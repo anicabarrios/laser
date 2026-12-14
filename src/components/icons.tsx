@@ -92,6 +92,17 @@ export const MoveIcon = (p: IconProps) => (
     <path d="M12 3v18M3 12h18M8 7l4-4 4 4M8 17l4 4 4-4M7 8l-4 4 4 4M17 8l4 4-4 4" />
   </Svg>
 );
+export const SparkIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M12 3l2.2 6.3L21 12l-6.8 2.7L12 21l-2.2-6.3L3 12l6.8-2.7L12 3Z" />
+  </Svg>
+);
+export const LayersIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M12 3l9 5-9 5-9-5 9-5Z" />
+    <path d="M3 13l9 5 9-5" />
+  </Svg>
+);
 
 /** The six gallery motifs. Stroke colour comes from `currentColor`. */
 export function MotifIcon({ id, className }: { id: MotifId; className?: string }) {

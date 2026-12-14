@@ -36,9 +36,6 @@ body {
 .swatch-metal {
   background: linear-gradient(135deg, #c9cdd2 0%, #8f969d 42%, #d8dbdf 58%, #9aa1a8 100%);
 }
-.swatch-glass {
-  background: linear-gradient(135deg, #e3f1f2 0%, #bbdadd 50%, #eaf6f6 100%);
-}
 
 /* Hide the scrollbar on the swipe carousel */
 .no-scrollbar {
