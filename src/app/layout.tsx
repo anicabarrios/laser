@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/space-grotesk";
 import "./globals.css";
+import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -20,9 +21,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="h-full antialiased">
+    // The inline script adds the "js" class before the first paint, so scroll-reveal
+    // animations only hide content when JavaScript is actually running.
+    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body className="min-h-full">
         <div className="flex min-h-dvh flex-col">{children}</div>
+        <RevealOnScroll />
       </body>
     </html>
   );

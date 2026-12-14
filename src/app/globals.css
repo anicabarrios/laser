@@ -8,6 +8,8 @@
   --color-ink: #f3eee8;
   --color-muted: #a9a39b;
   --color-copper: #d98b4f;
+  --color-copper-light: #f2b483;
+  --color-copper-deep: #b5652e;
   --color-tint: #3a2a1d;
   --color-line: #2e3236;
   --color-soft: #262a2d;
@@ -20,21 +22,301 @@
 
 html {
   color-scheme: dark;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--color-ground);
+  background-color: var(--color-ground);
+  /* A warm copper glow behind the top of every page, so the dark background isn't flat. */
+  background-image:
+    radial-gradient(900px 520px at 50% -180px, rgb(217 139 79 / 0.18), transparent 70%),
+    radial-gradient(600px 420px at 110% 420px, rgb(217 139 79 / 0.07), transparent 70%),
+    radial-gradient(600px 420px at -10% 1100px, rgb(217 139 79 / 0.05), transparent 70%);
+  background-repeat: no-repeat;
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Material swatches (stand-ins until real photos are added) */
-.swatch-wood {
-  background: repeating-linear-gradient(94deg, #b98a5b 0 7px, #c69a6b 7px 12px, #ae8054 12px 18px);
+/* Fine film grain over the whole page: gives the dark surfaces a tactile, workshop feel. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-.swatch-metal {
-  background: linear-gradient(135deg, #c9cdd2 0%, #8f969d 42%, #d8dbdf 58%, #9aa1a8 100%);
+
+::selection {
+  background: rgb(217 139 79 / 0.35);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-copper);
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Material swatches (stand-ins until real photos are added)           */
+/* ------------------------------------------------------------------ */
+
+/* In the components layer, so Tailwind utilities (absolute, size, …) on the same element still win. */
+@layer components {
+  .swatch-wood {
+    background-color: #b98a5b;
+    background-image:
+      radial-gradient(120% 80% at 30% 20%, rgb(255 225 180 / 0.25), transparent 60%),
+      repeating-linear-gradient(94deg, rgb(120 70 30 / 0.22) 0 2px, transparent 2px 9px),
+      repeating-linear-gradient(94deg, #b98a5b 0 7px, #c69a6b 7px 12px, #ae8054 12px 18px);
+  }
+
+  .swatch-metal {
+    position: relative;
+    overflow: hidden;
+    background-color: #a9afb5;
+    background-image:
+      repeating-linear-gradient(0deg, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 3px),
+      linear-gradient(135deg, #c9cdd2 0%, #8f969d 42%, #d8dbdf 58%, #9aa1a8 100%);
+  }
+
+  /* A slow light sweep across metal, like turning it in your hand. */
+  .swatch-metal::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.45) 50%, transparent 65%);
+    transform: translateX(-120%);
+    animation: sheen 5.5s ease-in-out infinite;
+  }
+}
+
+@keyframes sheen {
+  0%,
+  55% {
+    transform: translateX(-120%);
+  }
+  85%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+/* Engraving drawn on a swatch looks burned in rather than printed on top. */
+.engraved {
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 1px 0 rgb(255 255 255 / 0.35));
+}
+
+/* ------------------------------------------------------------------ */
+/* Decorative helpers                                                  */
+/* ------------------------------------------------------------------ */
+
+/* Copper text with a slow moving highlight. */
+.text-copper-gradient {
+  background-image: linear-gradient(100deg, #d98b4f 0%, #f6c08f 30%, #d98b4f 50%, #b5652e 75%, #d98b4f 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 7s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -220% 0;
+  }
+}
+
+/* Faint laser-bed grid that fades out toward the edges. */
+.bg-laser-grid {
+  background-image:
+    linear-gradient(rgb(243 238 232 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(243 238 232 / 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+/* Shine that crosses the copper buttons on hover. */
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
+  transform: translateX(-130%);
+  transition: transform 0.7s ease;
+}
+.btn-shine:hover::after {
+  transform: translateX(130%);
+}
+
+/* Hero load-in: each line rises in a moment after the one before it. */
+.rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* Gentle floating for the hero chips. */
+.float {
+  animation: float 6s ease-in-out infinite;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Live dot (pulsing ring). */
+.pulse-dot {
+  position: relative;
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 2px solid currentColor;
+  animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Hero: the laser engraving the wooden disc, line by line             */
+/* ------------------------------------------------------------------ */
+
+.laser-art {
+  animation: laser-reveal 9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes laser-reveal {
+  0% {
+    clip-path: inset(0 0 100% 0);
+    opacity: 1;
+  }
+  62% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+  90% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    opacity: 0;
+  }
+}
+
+.laser-beam {
+  animation: laser-beam 9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes laser-beam {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+  3% {
+    opacity: 1;
+  }
+  62% {
+    top: 100%;
+    opacity: 1;
+  }
+  66%,
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+/* The laser head running back and forth along the beam (raster engraving). */
+.laser-head {
+  animation: laser-head 0.55s ease-in-out infinite alternate;
+}
+@keyframes laser-head {
+  from {
+    left: 8%;
+  }
+  to {
+    left: 92%;
+  }
+}
+
+/* Slow sweep across the final call-to-action panel. */
+.laser-sweep {
+  animation: laser-sweep 6s ease-in-out infinite;
+}
+@keyframes laser-sweep {
+  0%,
+  100% {
+    top: 8%;
+  }
+  50% {
+    top: 92%;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Endless strip of product names                                      */
+/* ------------------------------------------------------------------ */
+
+.marquee {
+  mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Scroll reveal (see RevealOnScroll.tsx). Only hides content once JS  */
+/* is running, so the page still shows everything without it.          */
+/* ------------------------------------------------------------------ */
+
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+.js [data-reveal][data-in] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Carousel dot that fills up while autoplay waits for the next slide. */
+.dot-fill {
+  animation: dot-fill linear both;
+}
+@keyframes dot-fill {
+  from {
+    width: 0;
+  }
 }
 
 /* Hide the scrollbar on the swipe carousel */
@@ -46,7 +328,33 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   * {
     scroll-behavior: auto !important;
+  }
+  .rise,
+  .float,
+  .text-copper-gradient,
+  .marquee-track,
+  .laser-sweep,
+  .swatch-metal::after,
+  .dot-fill,
+  .pulse-dot::after {
+    animation: none !important;
+  }
+  /* Show the finished engraving, without the moving laser. */
+  .laser-art {
+    animation: none;
+    clip-path: none;
+  }
+  .laser-beam {
+    display: none;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
