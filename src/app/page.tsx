@@ -171,16 +171,10 @@ export default function Home() {
                   <span className="relative flex size-12 flex-none items-center justify-center rounded-xl bg-linear-to-br from-copper/30 to-tint text-copper-light ring-1 ring-copper/30 transition duration-300 group-hover:scale-110 group-hover:rotate-[-6deg]">
                     <Icon size={22} />
                   </span>
-                  <div className="relative flex min-w-0 flex-col gap-1.5 md:pr-6">
+                  <div className="relative flex min-w-0 flex-col gap-1.5">
                     <h3 className="font-display text-lg leading-snug font-bold md:text-xl">{title}</h3>
                     <p className="text-[15px] leading-relaxed text-muted">{text}</p>
                   </div>
-                  <span
-                    aria-hidden="true"
-                    className="absolute top-4 right-5 hidden font-display text-sm font-bold text-white/10 transition group-hover:text-copper/50 md:block"
-                  >
-                    0{i + 1}
-                  </span>
                 </li>
               ))}
             </ul>
@@ -204,9 +198,6 @@ export default function Home() {
                 >
                   <span className="relative flex size-14 flex-none items-center justify-center rounded-full border border-copper/40 bg-ground text-copper shadow-[0_0_0_6px_var(--color-ground),0_0_30px_-4px_rgb(217_139_79/0.5)]">
                     <Icon size={24} />
-                    <span className="absolute -top-1 -right-1 flex size-6 items-center justify-center rounded-full bg-copper font-display text-xs font-bold text-ground">
-                      {i + 1}
-                    </span>
                   </span>
                   <div className="flex flex-col gap-1 pt-1.5 md:max-w-xs">
                     <h3 className="font-display text-lg font-bold md:text-xl">{title}</h3>
